@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Declaration XML du meme graphe d'objets : c'est le mode historique du
+  conteneur Spring. Il reste utile pour la maintenance d'applications
+  existantes et pour montrer ce que les annotations ont remplace.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <bean id="journal" class="ma.uca.mlia.ioc.metier.JournalConsole"/>
+
+  <bean id="banque" class="ma.uca.mlia.ioc.metier.BanqueService">
+    <constructor-arg ref="journal"/>
+  </bean>
+
+  <bean id="compteur" class="ma.uca.mlia.ioc.metier.CompteurOperations" scope="prototype"/>
+
+</beans>
